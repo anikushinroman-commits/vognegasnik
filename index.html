@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вогнегасники — Типи та Правила Експлуатації</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #e63946;
+    --orange: #f4a261;
+    --yellow: #e9c46a;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --card: #16213e;
+    --card2: #1e2d4a;
+    --text: #e0e6f0;
+    --muted: #8899aa;
+    --green: #2ec4b6;
+    --blue: #4cc9f0;
+    --purple: #7b2d8b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--darker);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 0%, #3d0000 0%, #1a0000 40%, var(--darker) 80%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e63946' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .flame-anim {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 260px;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+
+  .flame-anim::before, .flame-anim::after {
+    content: '🔥';
+    position: absolute;
+    font-size: 120px;
+    animation: flicker 2s ease-in-out infinite alternate;
+  }
+  .flame-anim::after { left: 50px; font-size: 80px; animation-delay: .5s; }
+
+  @keyframes flicker {
+    from { transform: scaleY(1) rotate(-3deg); opacity: .7; }
+    to   { transform: scaleY(1.1) rotate(3deg); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(230,57,70,.15);
+    border: 1px solid rgba(230,57,70,.4);
+    color: var(--orange);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, #fff 0%, var(--orange) 60%, var(--red) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem 1.8rem;
+    border-radius: 12px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .25s;
+    border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), #c1121f);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(230,57,70,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(230,57,70,.5); }
+  .btn-ghost {
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,15,26,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding: .9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-logo { font-weight: 800; font-size: 1.1rem; color: var(--red); letter-spacing: -.01em; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── SECTION WRAP ── */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: .6rem;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── TYPES TABS ── */
+  .tabs { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tab {
+    padding: .55rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: var(--card);
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab:hover { border-color: var(--red); color: var(--text); }
+  .tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .type-panel { display: none; animation: fadeIn .35s ease; }
+  .type-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .type-visual {
+    position: relative;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+  }
+
+  .extinguisher-svg { width: 120px; filter: drop-shadow(0 0 24px var(--accent,#e63946)); }
+
+  .type-info h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: .5rem; }
+  .type-info .type-code {
+    display: inline-block;
+    background: rgba(230,57,70,.15);
+    border: 1px solid rgba(230,57,70,.35);
+    color: var(--orange);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    padding: .25rem .7rem;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+  }
+  .type-info p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1.5rem; }
+  .info-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    padding: .9rem 1rem;
+  }
+  .info-item-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+  .info-item-val { font-size: .9rem; font-weight: 600; color: var(--text); }
+
+  .fire-classes { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .fire-class {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: .95rem;
+    border: 2px solid;
+  }
+
+  /* ── CLASSES OF FIRE ── */
+  .fire-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.2rem; }
+  .fire-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .fire-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .fire-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.2); }
+  .fire-card:hover::before { opacity: 1; }
+
+  .fire-card .letter {
+    font-size: 2.5rem;
+    font-weight: 900;
+    display: block;
+    margin-bottom: .5rem;
+  }
+  .fire-card .fc-title { font-size: .85rem; font-weight: 600; margin-bottom: .4rem; }
+  .fire-card .fc-desc { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── RULES ACCORDION ── */
+  .accordion { display: flex; flex-direction: column; gap: .8rem; }
+  .acc-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .acc-item.open { border-color: rgba(230,57,70,.4); }
+
+  .acc-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s;
+  }
+  .acc-header:hover { background: rgba(255,255,255,.03); }
+
+  .acc-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .acc-title { font-weight: 600; font-size: 1rem; flex: 1; }
+  .acc-arrow {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+    transition: transform .3s;
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  .acc-body-inner { padding: 0 1.5rem 1.5rem; }
+  .acc-body ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .acc-body li {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .acc-body li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 1.2rem; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+  }
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    padding: 1.3rem 1.5rem;
+    position: relative;
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .step:hover { border-color: rgba(230,57,70,.3); transform: translateX(6px); }
+
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--red), #c1121f);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(230,57,70,.4);
+  }
+  .step-content h4 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+  .step-content p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .quiz-progress { height: 4px; background: rgba(255,255,255,.08); border-radius: 999px; margin-bottom: 2rem; overflow: hidden; }
+  .quiz-progress-bar { height: 100%; background: linear-gradient(90deg, var(--red), var(--orange)); border-radius: 999px; transition: width .4s; }
+  .quiz-q { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 2rem; }
+  .quiz-opt {
+    padding: 1rem 1.3rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,.1);
+    background: var(--card2);
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 500;
+    transition: all .2s;
+    text-align: left;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--orange); color: #fff; }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(46,196,182,.12); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--red); background: rgba(230,57,70,.12); color: var(--red); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: .9rem;
+    padding: .9rem 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(46,196,182,.12); border: 1px solid rgba(46,196,182,.3); color: var(--green); }
+  .quiz-feedback.err { background: rgba(230,57,70,.12); border: 1px solid rgba(230,57,70,.3); color: #ff8fa3; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .85rem; }
+  .quiz-score-big { text-align: center; padding: 2rem; }
+  .quiz-score-big .score-num { font-size: 4rem; font-weight: 900; color: var(--orange); }
+  .quiz-score-big p { color: var(--muted); margin-top: .5rem; }
+
+  /* ── INSPECTION TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  thead { background: rgba(230,57,70,.1); }
+  th { padding: 1rem 1.2rem; text-align: left; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--orange); }
+  td { padding: .9rem 1.2rem; border-top: 1px solid rgba(255,255,255,.05); color: var(--muted); }
+  tr:hover td { background: rgba(255,255,255,.02); color: var(--text); }
+  .badge {
+    display: inline-block;
+    padding: .25rem .65rem;
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+  }
+  .badge-green { background: rgba(46,196,182,.15); color: var(--green); }
+  .badge-orange { background: rgba(244,162,97,.15); color: var(--orange); }
+  .badge-red { background: rgba(230,57,70,.15); color: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--muted);
+    font-size: .85rem;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  @media(max-width: 700px) {
+    .type-panel.active { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    nav { padding: .8rem 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="flame-anim"></div>
+  <div class="hero-badge">🔥 Пожежна безпека</div>
+  <h1>Вогнегасники<br>Типи та правила</h1>
+  <p>Інтерактивний посібник з класифікації, застосування та технічного обслуговування вогнегасників згідно з нормативами України</p>
+  <div class="hero-btns">
+    <a href="#types" class="btn btn-primary">▶ Дізнатися типи</a>
+    <a href="#rules" class="btn btn-ghost">📋 Правила</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">🧯 ВогнеГасники</span>
+  <ul class="nav-links">
+    <li><a href="#types">Типи</a></li>
+    <li><a href="#fire-classes">Класи пожеж</a></li>
+    <li><a href="#rules">Правила</a></li>
+    <li><a href="#steps">Застосування</a></li>
+    <li><a href="#quiz">Тест</a></li>
+    <li><a href="#inspection">Огляд</a></li>
+  </ul>
+</nav>
+
+<!-- TYPES -->
+<section id="types" style="background: linear-gradient(180deg,#0f0f1a 0%,#12182a 100%);">
+<div class="container">
+  <div class="section-label">Класифікація</div>
+  <h2 class="section-title">Типи вогнегасників</h2>
+  <p class="section-sub">Оберіть тип, щоб дізнатися про склад вогнегасної речовини, сферу застосування та технічні характеристики.</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showType('water')">💧 Водні</button>
+    <button class="tab" onclick="showType('foam')">🫧 Пінні</button>
+    <button class="tab" onclick="showType('powder')">🌫️ Порошкові</button>
+    <button class="tab" onclick="showType('co2')">💨 Вуглекислотні</button>
+    <button class="tab" onclick="showType('halon')">⚗️ Хладонові</button>
+  </div>
+
+  <!-- WATER -->
+  <div class="type-panel active" id="tp-water">
+    <div class="type-visual" style="--accent:#4cc9f0;">
+      <svg class="extinguisher-svg" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="10" width="24" height="8" rx="4" fill="#4cc9f0"/>
+        <rect x="30" y="16" width="4" height="12" rx="2" fill="#3aa0cc"/>
+        <ellipse cx="40" cy="60" rx="22" ry="10" fill="#1d6fa0"/>
+        <rect x="18" y="56" width="44" height="110" rx="14" fill="#2196f3"/>
+        <rect x="22" y="70" width="36" height="80" rx="10" fill="#4cc9f0" opacity=".25"/>
+        <rect x="34" y="18" width="12" height="4" rx="2" fill="#90e0ef"/>
+        <ellipse cx="40" cy="168" rx="22" ry="10" fill="#1565c0"/>
+        <path d="M46 10 Q54 0 66 4 Q58 8 56 18" fill="#90e0ef" opacity=".7"/>
+        <text x="40" y="120" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Inter">B</text>
+        <text x="40" y="135" text-anchor="middle" fill="white" font-size="8" font-family="Inter">ВВ</text>
+      </svg>
+      <div style="margin-top:1.5rem; font-size:.85rem; color:var(--muted); text-align:center">Маркування: <strong style="color:#4cc9f0">ВВ (ОВ)</strong></div>
+    </div>
+    <div class="type-info">
+      <h3>Водні вогнегасники</h3>
+      <span class="type-code">ВВ / ОВ — Водний тип</span>
+      <p>Використовують воду або водні розчини з добавками. Ефективно охолоджують зону горіння. Забороняється застосовувати при пожежах електрообладнання та речовин, що реагують з водою.</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Дальність струменя</div><div class="info-item-val">3–8 м</div></div>
+        <div class="info-item"><div class="info-item-label">Час роботи</div><div class="info-item-val">20–60 с</div></div>
+        <div class="info-item"><div class="info-item-label">Температура</div><div class="info-item-val">+5 до +50 °C</div></div>
+        <div class="info-item"><div class="info-item-label">Перезарядка</div><div class="info-item-val">Кожні 1 рік</div></div>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:.8rem;"><strong style="color:var(--text)">Класи пожеж:</strong></p>
+      <div class="fire-classes">
+        <div class="fire-class" style="color:#e63946;border-color:#e63946;background:rgba(230,57,70,.1)">A</div>
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">B</div>
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">C</div>
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">E</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOAM -->
+  <div class="type-panel" id="tp-foam">
+    <div class="type-visual" style="--accent:#f4a261;">
+      <svg class="extinguisher-svg" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="10" width="24" height="8" rx="4" fill="#f4a261"/>
+        <rect x="30" y="16" width="4" height="12" rx="2" fill="#e07a3a"/>
+        <ellipse cx="40" cy="60" rx="22" ry="10" fill="#c05a10"/>
+        <rect x="18" y="56" width="44" height="110" rx="14" fill="#f4a261"/>
+        <rect x="22" y="70" width="36" height="80" rx="10" fill="#fff" opacity=".15"/>
+        <rect x="34" y="18" width="12" height="4" rx="2" fill="#ffd0a0"/>
+        <ellipse cx="40" cy="168" rx="22" ry="10" fill="#a04010"/>
+        <path d="M46 10 Q54 0 66 4 Q58 8 56 18" fill="#ffd0a0" opacity=".7"/>
+        <text x="40" y="115" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Inter">AB</text>
+        <text x="40" y="130" text-anchor="middle" fill="white" font-size="8" font-family="Inter">ВП/ОВП</text>
+      </svg>
+      <div style="margin-top:1.5rem; font-size:.85rem; color:var(--muted); text-align:center">Маркування: <strong style="color:#f4a261">ВП / ОВП</strong></div>
+    </div>
+    <div class="type-info">
+      <h3>Пінні вогнегасники</h3>
+      <span class="type-code">ВП / ОВП — Пінний тип</span>
+      <p>Формують шар піни, що ізолює горюче від кисню. Бувають хімічно-пінні та повітряно-пінні. Ефективні для гасіння рідин і твердих матеріалів.</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Дальність струменя</div><div class="info-item-val">4–6 м</div></div>
+        <div class="info-item"><div class="info-item-label">Час роботи</div><div class="info-item-val">30–80 с</div></div>
+        <div class="info-item"><div class="info-item-label">Температура</div><div class="info-item-val">+5 до +50 °C</div></div>
+        <div class="info-item"><div class="info-item-label">Перезарядка</div><div class="info-item-val">Кожні 1 рік</div></div>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:.8rem;"><strong style="color:var(--text)">Класи пожеж:</strong></p>
+      <div class="fire-classes">
+        <div class="fire-class" style="color:#e63946;border-color:#e63946;background:rgba(230,57,70,.1)">A</div>
+        <div class="fire-class" style="color:#f4a261;border-color:#f4a261;background:rgba(244,162,97,.1)">B</div>
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">C</div>
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">E</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POWDER -->
+  <div class="type-panel" id="tp-powder">
+    <div class="type-visual" style="--accent:#e9c46a;">
+      <svg class="extinguisher-svg" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="10" width="24" height="8" rx="4" fill="#e9c46a"/>
+        <rect x="30" y="16" width="4" height="12" rx="2" fill="#c8a32a"/>
+        <ellipse cx="40" cy="60" rx="22" ry="10" fill="#a07820"/>
+        <rect x="18" y="56" width="44" height="110" rx="14" fill="#e63946"/>
+        <rect x="22" y="70" width="36" height="80" rx="10" fill="#fff" opacity=".1"/>
+        <rect x="34" y="18" width="12" height="4" rx="2" fill="#f5d98a"/>
+        <ellipse cx="40" cy="168" rx="22" ry="10" fill="#a01020"/>
+        <path d="M46 10 Q54 0 66 4 Q58 8 56 18" fill="#f5d98a" opacity=".7"/>
+        <text x="40" y="115" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Inter">ABCE</text>
+        <text x="40" y="130" text-anchor="middle" fill="white" font-size="8" font-family="Inter">ВП/ОП</text>
+      </svg>
+      <div style="margin-top:1.5rem; font-size:.85rem; color:var(--muted); text-align:center">Маркування: <strong style="color:#e9c46a">ВП / ОП</strong></div>
+    </div>
+    <div class="type-info">
+      <h3>Порошкові вогнегасники</h3>
+      <span class="type-code">ВП / ОП — Порошковий тип</span>
+      <p>Найуніверсальніший тип. Порошок припиняє хімічну реакцію горіння та ізолює поверхню. Можна застосовувати при пожежах класів A, B, C та E (електрообладнання до 1000 В).</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Дальність струменя</div><div class="info-item-val">3–6 м</div></div>
+        <div class="info-item"><div class="info-item-label">Час роботи</div><div class="info-item-val">6–15 с</div></div>
+        <div class="info-item"><div class="info-item-label">Температура</div><div class="info-item-val">-50 до +50 °C</div></div>
+        <div class="info-item"><div class="info-item-label">Перезарядка</div><div class="info-item-val">Кожні 5 років</div></div>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:.8rem;"><strong style="color:var(--text)">Класи пожеж:</strong></p>
+      <div class="fire-classes">
+        <div class="fire-class" style="color:#e63946;border-color:#e63946;background:rgba(230,57,70,.1)">A</div>
+        <div class="fire-class" style="color:#f4a261;border-color:#f4a261;background:rgba(244,162,97,.1)">B</div>
+        <div class="fire-class" style="color:#4cc9f0;border-color:#4cc9f0;background:rgba(76,201,240,.1)">C</div>
+        <div class="fire-class" style="color:#7b2d8b;border-color:#7b2d8b;background:rgba(123,45,139,.1)">E</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CO2 -->
+  <div class="type-panel" id="tp-co2">
+    <div class="type-visual" style="--accent:#2ec4b6;">
+      <svg class="extinguisher-svg" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="10" width="24" height="8" rx="4" fill="#2ec4b6"/>
+        <rect x="30" y="16" width="4" height="12" rx="2" fill="#1a9e92"/>
+        <ellipse cx="40" cy="60" rx="22" ry="10" fill="#116060"/>
+        <rect x="18" y="56" width="44" height="110" rx="14" fill="#1a1a2e"/>
+        <rect x="22" y="70" width="36" height="80" rx="10" fill="#2ec4b6" opacity=".15"/>
+        <rect x="34" y="18" width="12" height="4" rx="2" fill="#80f0e8"/>
+        <ellipse cx="40" cy="168" rx="22" ry="10" fill="#0a3030"/>
+        <path d="M46 10 Q54 0 66 4 Q58 8 56 18" fill="#80f0e8" opacity=".7"/>
+        <!-- horn -->
+        <path d="M62 80 Q72 80 74 90 Q72 110 60 115 Q54 112 54 100 Q54 85 62 80Z" fill="#2ec4b6" opacity=".6"/>
+        <text x="40" y="115" text-anchor="middle" fill="#2ec4b6" font-size="10" font-weight="bold" font-family="Inter">BCE</text>
+        <text x="40" y="130" text-anchor="middle" fill="#2ec4b6" font-size="8" font-family="Inter">ВВК/ОУ</text>
+      </svg>
+      <div style="margin-top:1.5rem; font-size:.85rem; color:var(--muted); text-align:center">Маркування: <strong style="color:#2ec4b6">ВВК / ОУ</strong></div>
+    </div>
+    <div class="type-info">
+      <h3>Вуглекислотні вогнегасники</h3>
+      <span class="type-code">ВВК / ОУ — Вуглекислотний тип</span>
+      <p>Використовують рідкий CO₂ під тиском. При виході формується снігоподібна маса (−79 °C), що витісняє кисень. Ідеальні для електрообладнання та цінних предметів — не залишають слідів.</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Дальність струменя</div><div class="info-item-val">1.5–3.5 м</div></div>
+        <div class="info-item"><div class="info-item-label">Час роботи</div><div class="info-item-val">6–30 с</div></div>
+        <div class="info-item"><div class="info-item-label">Температура</div><div class="info-item-val">-40 до +50 °C</div></div>
+        <div class="info-item"><div class="info-item-label">Перезарядка</div><div class="info-item-val">Кожні 5 років</div></div>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:.8rem;"><strong style="color:var(--text)">Класи пожеж:</strong></p>
+      <div class="fire-classes">
+        <div class="fire-class" style="color:#555;border-color:#333;background:#1a1a1a;text-decoration:line-through">A</div>
+        <div class="fire-class" style="color:#f4a261;border-color:#f4a261;background:rgba(244,162,97,.1)">B</div>
+        <div class="fire-class" style="color:#4cc9f0;border-color:#4cc9f0;background:rgba(76,201,240,.1)">C</div>
+        <div class="fire-class" style="color:#7b2d8b;border-color:#7b2d8b;background:rgba(123,45,139,.1)">E</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALON -->
+  <div class="type-panel" id="tp-halon">
+    <div class="type-visual" style="--accent:#b5179e;">
+      <svg class="extinguisher-svg" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="10" width="24" height="8" rx="4" fill="#b5179e"/>
+        <rect x="30" y="16" width="4" height="12" rx="2" fill="#8a106e"/>
+        <ellipse cx="40" cy="60" rx="22" ry="10" fill="#600850"/>
+        <rect x="18" y="56" width="44" height="110" rx="14" fill="#7b2d8b"/>
+        <rect x="22" y="70" width="36" height="80" rx="10" fill="#b5179e" opacity=".2"/>
+        <rect x="34" y="18" width="12" height="4" rx="2" fill="#e880d8"/>
+        <ellipse cx="40" cy="168" rx="22" ry="10" fill="#400530"/>
+        <path d="M46 10 Q54 0 66 4 Q58 8 56 18" fill="#e880d8" opacity=".7"/>
+        <text x="40" y="115" text-anchor="middle" fill="#e880d8" font-size="10" font-weight="bold" font-family="Inter">ABCE</text>
+        <text x="40" y="130" text-anchor="middle" fill="#e880d8" font-size="8" font-family="Inter">ВХ/ОХ</text>
+      </svg>
+      <div style="margin-top:1.5rem; font-size:.85rem; color:var(--muted); text-align:center">Маркування: <strong style="color:#b5179e">ВХ / ОХ</strong></div>
+    </div>
+    <div class="type-info">
+      <h3>Хладонові вогнегасники</h3>
+      <span class="type-code">ВХ / ОХ — Хладоновий тип</span>
+      <p>Містять хладон (галогенвуглеводень), що гальмує реакцію горіння. Ефективні для захисту цінних об'єктів: серверних кімнат, музеїв, архівів. Менш токсичні за хлон-12.</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Дальність струменя</div><div class="info-item-val">2–5 м</div></div>
+        <div class="info-item"><div class="info-item-label">Час роботи</div><div class="info-item-val">8–20 с</div></div>
+        <div class="info-item"><div class="info-item-label">Температура</div><div class="info-item-val">-20 до +50 °C</div></div>
+        <div class="info-item"><div class="info-item-label">Перезарядка</div><div class="info-item-val">Кожні 5 років</div></div>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-bottom:.8rem;"><strong style="color:var(--text)">Класи пожеж:</strong></p>
+      <div class="fire-classes">
+        <div class="fire-class" style="color:#e63946;border-color:#e63946;background:rgba(230,57,70,.1)">A</div>
+        <div class="fire-class" style="color:#f4a261;border-color:#f4a261;background:rgba(244,162,97,.1)">B</div>
+        <div class="fire-class" style="color:#4cc9f0;border-color:#4cc9f0;background:rgba(76,201,240,.1)">C</div>
+        <div class="fire-class" style="color:#7b2d8b;border-color:#7b2d8b;background:rgba(123,45,139,.1)">E</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FIRE CLASSES -->
+<section id="fire-classes">
+<div class="container">
+  <div class="section-label">Класифікація</div>
+  <h2 class="section-title">Класи пожеж</h2>
+  <p class="section-sub">Міжнародна класифікація EN 2 визначає типи горючих матеріалів і відповідні методи гасіння.</p>
+  <div class="fire-cards">
+    <div class="fire-card" style="border-color:rgba(230,57,70,.3);--c:#e63946" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#e63946">A</span>
+      <div class="fc-title">Тверді речовини</div>
+      <div class="fc-desc">Деревина, тканина, папір, гума, пластики</div>
+    </div>
+    <div class="fire-card" style="border-color:rgba(244,162,97,.3)" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#f4a261">B</span>
+      <div class="fc-title">Горючі рідини</div>
+      <div class="fc-desc">Бензин, масла, фарби, спирти, розчинники</div>
+    </div>
+    <div class="fire-card" style="border-color:rgba(76,201,240,.3)" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#4cc9f0">C</span>
+      <div class="fc-title">Горючі гази</div>
+      <div class="fc-desc">Природний газ, пропан, бутан, водень</div>
+    </div>
+    <div class="fire-card" style="border-color:rgba(233,196,106,.3)" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#e9c46a">D</span>
+      <div class="fc-title">Метали</div>
+      <div class="fc-desc">Магній, титан, алюмінієвий порошок, натрій</div>
+    </div>
+    <div class="fire-card" style="border-color:rgba(123,45,139,.3)" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#b5179e">E</span>
+      <div class="fc-title">Електрообладнання</div>
+      <div class="fc-desc">Пожежі, пов'язані з електроустановками під напругою</div>
+    </div>
+    <div class="fire-card" style="border-color:rgba(46,196,182,.3)" onclick="this.style.transform='scale(1.05)'">
+      <span class="letter" style="color:#2ec4b6">F</span>
+      <div class="fc-title">Харчові жири</div>
+      <div class="fc-desc">Рослинні та тваринні жири в кухонному обладнанні</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- RULES -->
+<section id="rules" style="background: var(--card);">
+<div class="container">
+  <div class="section-label">Норми та вимоги</div>
+  <h2 class="section-title">Правила експлуатації</h2>
+  <p class="section-sub">Дотримання правил гарантує боєздатність вогнегасника в критичний момент.</p>
+  <div class="accordion">
+
+    <div class="acc-item" id="acc1">
+      <div class="acc-header" onclick="toggleAcc('acc1')">
+        <div class="acc-icon" style="background:rgba(230,57,70,.15);color:var(--red)">📍</div>
+        <div class="acc-title">Розміщення та зберігання</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Розміщувати на видному, легкодоступному місці на висоті не більше 1.5 м від підлоги до ручки</li>
+            <li>Захищати від прямих сонячних променів та джерел нагріву вище +50 °C</li>
+            <li>Не зберігати в приміщеннях з температурою нижче 0 °C (крім морозостійких моделей)</li>
+            <li>Встановлювати на спеціальних кронштейнах або в пожежних шафах</li>
+            <li>Забезпечити вільний доступ з будь-якого місця не більш ніж за 20–30 м</li>
+            <li>Позначати місце розташування стандартними пожежними знаками</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc2">
+      <div class="acc-header" onclick="toggleAcc('acc2')">
+        <div class="acc-icon" style="background:rgba(76,201,240,.15);color:var(--blue)">🔍</div>
+        <div class="acc-title">Технічне обслуговування</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Щомісяця проводити зовнішній огляд: перевіряти пломбу, тиск, наявність пошкоджень</li>
+            <li>Щорічно перевіряти масу вогнегасної речовини та тиск балону</li>
+            <li>Вести журнал технічного обслуговування з датою та підписом відповідальної особи</li>
+            <li>Перезарядка: порошкові, вуглекислотні — кожні 5 років; водні, пінні — щорічно</li>
+            <li>Гідравлічні випробування корпусу — кожні 5 років для більшості типів</li>
+            <li>Після кожного застосування, навіть часткового, необхідна повна перезарядка</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc3">
+      <div class="acc-header" onclick="toggleAcc('acc3')">
+        <div class="acc-icon" style="background:rgba(233,196,106,.15);color:var(--yellow)">⚠️</div>
+        <div class="acc-title">Заборони та обмеження</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Забороняється направляти струмінь на людей та тварин</li>
+            <li>Не використовувати вуглекислотні вогнегасники в малих замкнених приміщеннях без ЗІЗ</li>
+            <li>Водні та пінні — не застосовувати при пожежах електрообладнання під напругою</li>
+            <li>Забороняється розбирати вогнегасник самостійно — тільки в сертифікованих майстернях</li>
+            <li>Не допускається зберігання вогнегасника з пошкодженим корпусом або манометром</li>
+            <li>Не перекривати та не загороджувати шляхи доступу до вогнегасників</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc4">
+      <div class="acc-header" onclick="toggleAcc('acc4')">
+        <div class="acc-icon" style="background:rgba(46,196,182,.15);color:var(--green)">📊</div>
+        <div class="acc-title">Норми комплектації (ДСТУ)</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Громадські будівлі: 1 вогнегасник на кожні 200 м² поверхні</li>
+            <li>Виробничі приміщення: залежно від категорії пожежної небезпеки (А–Д)</li>
+            <li>Категорія А/Б: мінімум 2 порошкові або вуглекислотні на 400 м²</li>
+            <li>Автотранспорт: обов'язковий 1 вогнегасник для легкових, 2 — для вантажних авто</li>
+            <li>Серверні кімнати та архіви: вуглекислотні або хладонові</li>
+            <li>Кухні ресторанів: вогнегасники класу F обов'язкові</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc5">
+      <div class="acc-header" onclick="toggleAcc('acc5')">
+        <div class="acc-icon" style="background:rgba(181,23,158,.15);color:#b5179e">🧠</div>
+        <div class="acc-title">Навчання персоналу</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Проводити інструктаж з пожежної безпеки при прийомі на роботу та щорічно</li>
+            <li>Практичні тренування з застосування вогнегасників — не рідше 1 разу на рік</li>
+            <li>Призначити відповідальну за пожежну безпеку особу та її заступника</li>
+            <li>Розмістити інструкції щодо дій при пожежі на видних місцях</li>
+            <li>Вести журнал проведення протипожежних інструктажів</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+<div class="container">
+  <div class="section-label">Інструкція</div>
+  <h2 class="section-title">Як застосовувати вогнегасник</h2>
+  <p class="section-sub">Метод PASS — 4 кроки, які потрібно виконати правильно.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>🔑 ВИТЯГНИ чеку</h4>
+        <p>Зніміть пломбу та витягніть запобіжну чеку (шпильку) з рукоятки — це розблоковує механізм.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>🎯 НАПРАВ на основу</h4>
+        <p>Направте шланг або ріжок на основу полум'я — не на верхівку вогню, а саме на його джерело.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>✊ СТИСНИ важіль</h4>
+        <p>Натисніть на важіль обома руками, тримаючи вогнегасник вертикально. Почнеться подача речовини.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>↔️ МЕТИ з боку в бік</h4>
+        <p>Рухайте струменем зліва направо, поки вогонь повністю не погасне. Не наближайтесь до зони горіння.</p>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;">
+    <h3 style="margin-bottom:1.2rem;font-size:1.1rem">⚡ Важливо пам'ятати</h3>
+    <div style="display:flex;flex-direction:column;gap:.9rem">
+      <div style="display:flex;gap:.8rem;align-items:flex-start;">
+        <span style="color:var(--orange);font-size:1.2rem">🚪</span>
+        <div><strong style="font-size:.9rem">Евакуація першочергова</strong><br><span style="font-size:.82rem;color:var(--muted)">Переконайтеся, що люди евакуйовані або це відбувається паралельно.</span></div>
+      </div>
+      <div style="display:flex;gap:.8rem;align-items:flex-start;">
+        <span style="color:var(--orange);font-size:1.2rem">📞</span>
+        <div><strong style="font-size:.9rem">Телефонуйте 101</strong><br><span style="font-size:.82rem;color:var(--muted)">Виклик пожежників — до початку гасіння. Навіть якщо вогонь невеликий.</span></div>
+      </div>
+      <div style="display:flex;gap:.8rem;align-items:flex-start;">
+        <span style="color:var(--orange);font-size:1.2rem">💨</span>
+        <div><strong style="font-size:.9rem">Стійте спиною до виходу</strong><br><span style="font-size:.82rem;color:var(--muted)">Завжди тримайте шлях відступу вільним за вашою спиною.</span></div>
+      </div>
+      <div style="display:flex;gap:.8rem;align-items:flex-start;">
+        <span style="color:var(--orange);font-size:1.2rem">⏱️</span>
+        <div><strong style="font-size:.9rem">Не зволікайте</strong><br><span style="font-size:.82rem;color:var(--muted)">Якщо за 10–15 с не вдається збити полум'я — залишайте приміщення.</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" style="background:var(--card);">
+<div class="container">
+  <div class="section-label">Перевірка знань</div>
+  <h2 class="section-title">Тест</h2>
+  <p class="section-sub">Перевірте свої знання про типи вогнегасників та правила їх застосування.</p>
+
+  <div class="quiz-wrap">
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="qpb" style="width:0%"></div></div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+</section>
+
+<!-- INSPECTION TABLE -->
+<section id="inspection">
+<div class="container">
+  <div class="section-label">Технічне обслуговування</div>
+  <h2 class="section-title">Терміни перевірки</h2>
+  <p class="section-sub">Відповідно до ДСТУ 4401 та EN 3 — нормативні терміни обслуговування різних типів вогнегасників.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Тип</th>
+          <th>Зовнішній огляд</th>
+          <th>Перезарядка</th>
+          <th>Гідровипробування</th>
+          <th>Термін служби</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Водні (ВВ)</strong></td>
+          <td>Щомісяця</td>
+          <td>1 рік</td>
+          <td>5 років</td>
+          <td>10 років</td>
+          <td><span class="badge badge-orange">Щорічно</span></td>
+        </tr>
+        <tr>
+          <td><strong>Пінні (ВП)</strong></td>
+          <td>Щомісяця</td>
+          <td>1 рік</td>
+          <td>5 років</td>
+          <td>10 років</td>
+          <td><span class="badge badge-orange">Щорічно</span></td>
+        </tr>
+        <tr>
+          <td><strong>Порошкові (ОП)</strong></td>
+          <td>Щомісяця</td>
+          <td>5 років</td>
+          <td>5 років</td>
+          <td>10 років</td>
+          <td><span class="badge badge-green">Раз на 5 р.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Вуглекислотні (ОУ)</strong></td>
+          <td>Щомісяця</td>
+          <td>5 років</td>
+          <td>5 років</td>
+          <td>15 років</td>
+          <td><span class="badge badge-green">Раз на 5 р.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Хладонові (ОХ)</strong></td>
+          <td>Щомісяця</td>
+          <td>5 років</td>
+          <td>5 років</td>
+          <td>10 років</td>
+          <td><span class="badge badge-green">Раз на 5 р.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Після застосування</strong></td>
+          <td colspan="4" style="color:var(--red);font-weight:600">Перезарядка обов'язкова навіть при частковому використанні!</td>
+          <td><span class="badge badge-red">Негайно</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div style="font-size:2rem;margin-bottom:1rem">🧯</div>
+  <p style="font-weight:700;color:var(--text);margin-bottom:.5rem">Пожежна безпека — відповідальність кожного</p>
+  <p>Матеріали відповідають вимогам ДСТУ 4401, НАПБ А.01.001 та EN 3</p>
+  <p style="margin-top:.5rem">Телефон екстреної служби пожежної охорони: <strong style="color:var(--red)">101</strong></p>
+</footer>
+
+<script>
+// ── TABS ──
+function showType(key) {
+  document.querySelectorAll('.type-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tp-' + key).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── ACCORDION ──
+function toggleAcc(id) {
+  const item = document.getElementById(id);
+  const body = item.querySelector('.acc-body');
+  const inner = item.querySelector('.acc-body-inner');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.acc-body').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = inner.scrollHeight + 'px';
+  }
+}
+
+// ── QUIZ ──
+const questions = [
+  {
+    q: 'Який тип вогнегасника ЗАБОРОНЕНО застосовувати при пожежах електрообладнання під напругою?',
+    opts: ['Порошковий (ОП)', 'Вуглекислотний (ОУ)', 'Водний (ВВ)', 'Хладоновий (ОХ)'],
+    correct: 2,
+    explanation: 'Водні та пінні вогнегасники містять провідник струму і можуть призвести до ураження електрострумом.'
+  },
+  {
+    q: 'Що означає клас пожежі "D"?',
+    opts: ['Горючі рідини', 'Горючі гази', 'Металеві речовини (магній, натрій)', 'Харчові жири'],
+    correct: 2,
+    explanation: 'Клас D — пожежі металів: магнію, натрію, алюмінієвого порошку та ін. Потребують спеціальних порошків.'
+  },
+  {
+    q: 'На якій висоті від підлоги розміщують вогнегасник на кронштейні?',
+    opts: ['До 1 м', 'До 1.5 м (до ручки)', 'До 2 м', 'До 2.5 м'],
+    correct: 1,
+    explanation: 'Згідно з ДСТУ, ручка вогнегасника має знаходитись на висоті не більше 1.5 м від рівня підлоги.'
+  },
+  {
+    q: 'Яка перша літера абревіатури методу PASS при застосуванні вогнегасника?',
+    opts: ['Pull (витягни чеку)', 'Press (натисни важіль)', 'Point (направ)', 'Pour (лий)'],
+    correct: 0,
+    explanation: 'PASS: Pull — витягни чеку; Aim — направ; Squeeze — стисни; Sweep — мети зліва направо.'
+  },
+  {
+    q: 'Який вогнегасник найефективніший для серверної кімнати?',
+    opts: ['Пінний (ОВП)', 'Водний (ВВ)', 'Вуглекислотний (ОУ)', 'Порошковий (ОП)'],
+    correct: 2,
+    explanation: 'ОУ (CO₂) не залишає слідів і безпечний для обладнання. Порошковий пошкодить електроніку.'
+  },
+  {
+    q: 'Як часто потрібно перезаряджати водний вогнегасник?',
+    opts: ['Раз на рік', 'Раз на 3 роки', 'Раз на 5 років', 'Раз на 10 років'],
+    correct: 0,
+    explanation: 'Водні та пінні вогнегасники перезаряджаються щорічно, на відміну від порошкових та ОУ — раз на 5 років.'
+  },
+  {
+    q: 'В якому напрямку слід стояти при застосуванні вогнегасника?',
+    opts: ['Обличчям до вогню, спиною до стіни', 'Спиною до виходу з приміщення', 'Спиною до вогню, обличчям до виходу', 'Спиною до виходу'],
+    correct: 1,
+    explanation: 'Потрібно завжди тримати шлях відступу вільним — стояти спиною до виходу, обличчям до вогню.'
+  },
+  {
+    q: 'Що треба зробити з вогнегасником після його часткового використання?',
+    opts: ['Залишити у запасному стані', 'Відразу перезарядити', 'Використати повністю, потім здати', 'Перевірити тиск і залишити'],
+    correct: 1,
+    explanation: 'Після будь-якого застосування, навіть часткового, вогнегасник підлягає обов\'язковій негайній перезарядці.'
+  }
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQuiz() {
+  if (qIdx >= questions.length) {
+    showResult(); return;
+  }
+  const q = questions[qIdx];
+  const pct = (qIdx / questions.length) * 100;
+  document.getElementById('qpb').style.width = pct + '%';
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-q">${qIdx+1}. ${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <div class="quiz-meta">
+      <span>Питання ${qIdx+1} з ${questions.length}</span>
+      <button class="btn btn-ghost" id="next-btn" onclick="nextQ()" style="display:none;padding:.5rem 1.2rem;font-size:.85rem">Далі →</button>
+    </div>
+  `;
+  answered = false;
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  opts[i].classList.add(i === q.correct ? 'correct' : 'wrong');
+  if (i !== q.correct) opts[q.correct].classList.add('correct');
+  const fb = document.getElementById('qfb');
+  fb.className = 'quiz-feedback show ' + (i === q.correct ? 'ok' : 'err');
+  fb.textContent = (i === q.correct ? '✓ Правильно! ' : '✗ Неправильно. ') + q.explanation;
+  if (i === q.correct) score++;
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function nextQ() {
+  qIdx++;
+  renderQuiz();
+}
+
+function showResult() {
+  document.getElementById('qpb').style.width = '100%';
+  const pct = Math.round((score / questions.length) * 100);
+  const msg = pct >= 80 ? '🏆 Відмінний результат!' : pct >= 60 ? '👍 Непогано, але є що вдосконалити.' : '📚 Варто повторити матеріал.';
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-score-big">
+      <div class="score-num">${score}/${questions.length}</div>
+      <div style="font-size:1.5rem;margin:.5rem 0">${pct}%</div>
+      <p>${msg}</p>
+      <button class="btn btn-primary" onclick="qIdx=0;score=0;renderQuiz()" style="margin-top:1.5rem">🔄 Пройти знову</button>
+    </div>
+  `;
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
